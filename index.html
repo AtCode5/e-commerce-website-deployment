@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA - Premium audio, smart wearables, and gaming lifestyle gear. Beautifully crafted for modern tech enthusiasts.">
+  <title>AURA | Premium Audio & Wearables</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Overlay for drawers & modals -->
+  <div class="overlay" id="appOverlay"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header id="mainHeader">
+    <div class="container navbar">
+      <a href="#" class="logo" id="logoLink">
+        AURA <span class="logo-dot"></span>
+      </a>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#" class="nav-link active" data-view="home">Home</a></li>
+        <li><a href="#" class="nav-link" data-view="shop">Shop</a></li>
+        <li><a href="#" class="nav-link" data-view="about">About</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="themeToggle" title="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        
+        <!-- Cart Toggle -->
+        <button class="icon-btn" id="cartToggle" title="View Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartBadge" style="display: none;">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="icon-btn mobile-menu-toggle" id="mobileMenuToggle" title="Toggle Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENTS -->
+  <main>
+    
+    <!-- ================= HOME VIEW ================= -->
+    <section id="view-home" class="app-view active">
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-tag"><i class="fa-solid fa-bolt"></i> Future of Sound & Gear</span>
+            <h1 class="hero-title">Experience <span class="text-gradient">Sound</span> In A New Light</h1>
+            <p class="hero-subtitle">Discover a curated collection of ultra-premium noise-cancelling headphones, high-fidelity earbuds, and intelligent wearable technology designed for high performers.</p>
+            <div class="btn-group">
+              <button class="btn btn-primary" id="heroShopBtn">
+                Shop Collection <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+              <button class="btn btn-secondary" id="heroLearnBtn">
+                Learn More
+              </button>
+            </div>
+          </div>
+          <div class="hero-image-wrapper">
+            <div class="hero-circle-back"></div>
+            <!-- Interactive visual placeholder that loads if assets are generated -->
+            <img src="assets/hero_earbuds.png" alt="AURA Neon Wireless Buds" class="hero-image" id="heroImg">
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="section container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-tag">Collections</span>
+            <h2 class="section-title">Shop by Category</h2>
+          </div>
+        </div>
+        <div class="categories-grid">
+          <!-- Audio Category -->
+          <div class="category-card" data-category="Audio">
+            <div class="category-bg" style="background-image: linear-gradient(135deg, rgba(99, 102, 241, 0.4) 0%, rgba(6, 182, 212, 0.4) 100%), url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop');"></div>
+            <div class="category-overlay">
+              <h3 class="category-title">Premium Audio</h3>
+              <span class="category-count">Explore Gear <i class="fa-solid fa-chevron-right"></i></span>
+            </div>
+          </div>
+          <!-- Wearables Category -->
+          <div class="category-card" data-category="Wearables">
+            <div class="category-bg" style="background-image: linear-gradient(135deg, rgba(244, 63, 94, 0.4) 0%, rgba(99, 102, 241, 0.4) 100%), url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop');"></div>
+            <div class="category-overlay">
+              <h3 class="category-title">Smart Wearables</h3>
+              <span class="category-count">Explore Gear <i class="fa-solid fa-chevron-right"></i></span>
+            </div>
+          </div>
+          <!-- Workspace Category -->
+          <div class="category-card" data-category="Workspace">
+            <div class="category-bg" style="background-image: linear-gradient(135deg, rgba(6, 182, 212, 0.4) 0%, rgba(244, 63, 94, 0.4) 100%), url('https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=600&auto=format&fit=crop');"></div>
+            <div class="category-overlay">
+              <h3 class="category-title">Workspace Setup</h3>
+              <span class="category-count">Explore Gear <i class="fa-solid fa-chevron-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Section -->
+      <div class="section container">
+        <div class="category-card" style="height: 380px; cursor: default;">
+          <div class="category-bg" style="background-image: linear-gradient(90deg, rgba(9, 9, 11, 0.95) 0%, rgba(9, 9, 11, 0.5) 60%, rgba(0, 0, 0, 0.1) 100%), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop');"></div>
+          <div class="category-overlay" style="max-width: 600px; justify-content: center;">
+            <span class="section-tag" style="color: var(--color-secondary);">Exclusive Offer</span>
+            <h2 class="hero-title" style="font-size: 2.5rem; margin-bottom: 16px;">Step Up Your Game</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Get 15% off all mechanical keyboards and premium sound systems during our seasonal gear upgrade event. Use code <strong class="text-gradient" style="font-weight: 800;">AURAGAME</strong> at checkout.</p>
+            <div>
+              <button class="btn btn-primary" id="promoShopBtn">Claim Offer Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOP VIEW (CATALOG) ================= -->
+    <section id="view-shop" class="app-view">
+      <div class="container section">
+        
+        <div class="catalog-layout">
+          <!-- SIDEBAR FILTERS -->
+          <aside class="filters-sidebar" id="filtersSidebar">
+            <div class="filter-group">
+              <h3 class="filter-title">Search Gear</h3>
+              <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" class="filter-search-input" id="searchBar" placeholder="Search product name...">
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h3 class="filter-title">Categories</h3>
+              <div class="filter-list" id="categoryFilterContainer">
+                <!-- Dynamically loaded checkboxes -->
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h3 class="filter-title">Price Range</h3>
+              <input type="range" class="range-slider" id="priceSlider" min="0" max="500" value="500">
+              <div class="price-range-inputs">
+                <div class="price-box">
+                  <span>$</span>
+                  <input type="number" id="priceMin" value="0" min="0" readonly>
+                </div>
+                <div class="price-box">
+                  <span>$</span>
+                  <input type="number" id="priceMax" value="500" min="0" readonly>
+                </div>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <h3 class="filter-title">Customer Rating</h3>
+              <div class="filter-list">
+                <label class="filter-label">
+                  <input type="radio" name="ratingFilter" value="0" checked>
+                  <span class="checkbox-custom" style="border-radius: var(--radius-full);"></span>
+                  <span>All Ratings</span>
+                </label>
+                <label class="filter-label">
+                  <input type="radio" name="ratingFilter" value="4">
+                  <span class="checkbox-custom" style="border-radius: var(--radius-full);"></span>
+                  <span>4.0+ Stars <i class="fa-solid fa-star" style="color:var(--color-warning);"></i></span>
+                </label>
+                <label class="filter-label">
+                  <input type="radio" name="ratingFilter" value="4.5">
+                  <span class="checkbox-custom" style="border-radius: var(--radius-full);"></span>
+                  <span>4.5+ Stars <i class="fa-solid fa-star" style="color:var(--color-warning);"></i></span>
+                </label>
+              </div>
+            </div>
+            
+            <button class="btn btn-secondary" style="width:100%; margin-top:16px;" id="clearFiltersBtn">
+              Clear All Filters
+            </button>
+          </aside>
+          
+          <!-- CATALOG BODY -->
+          <div class="catalog-body">
+            <!-- Toolbar -->
+            <div class="catalog-toolbar">
+              <div class="results-count" id="resultsCount">Showing 0 products</div>
+              
+              <div class="sort-select-wrapper">
+                <label for="sortBy">Sort By:</label>
+                <select class="sort-select" id="sortBy">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating-desc">Customer Rating</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+              <!-- Dynamically populated product cards -->
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- ================= ABOUT & CHECKOUT VIEW ================= -->
+    <section id="view-about" class="app-view">
+      <div class="container section" style="max-width: 800px;">
+        <div style="text-align: center; margin-bottom: 48px;">
+          <span class="section-tag">Our Philosophy</span>
+          <h2 class="section-title">Minimal Design, Maximum Fidelity</h2>
+          <p class="section-desc">At AURA, we craft tools that augment your focus, elevate your sensory experience, and refine your workspace aesthetic. We believe modern gadgets should look as premium as they perform.</p>
+        </div>
+        
+        <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 40px;">
+          <h3 style="font-size: 1.25rem; font-weight:800; margin-bottom: 16px;">Contact Support</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem;">Have questions about shipping, returns, or technical specifications? Reach out and our concierge team will get back to you within 12 hours.</p>
+          
+          <form id="contactForm" onsubmit="event.preventDefault(); alert('Message sent successfully! Our concierge team will reach out to you shortly.'); this.reset();">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="cname">Name</label>
+                <input type="text" id="cname" class="form-input" placeholder="Your Name" required>
+              </div>
+              <div class="form-field">
+                <label for="cemail">Email Address</label>
+                <input type="email" id="cemail" class="form-input" placeholder="you@example.com" required>
+              </div>
+              <div class="form-field full">
+                <label for="cmessage">Message</label>
+                <textarea id="cmessage" class="form-input" rows="5" placeholder="How can we help you?" style="resize: none;" required></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECKOUT VIEW ================= -->
+    <section id="view-checkout" class="app-view">
+      <div class="container section">
+        <h2 class="section-title" style="margin-bottom: 40px;">Complete Your Checkout</h2>
+        
+        <div class="checkout-container">
+          <!-- SHIPPING & PAYMENT FORM -->
+          <div class="checkout-card">
+            <form id="checkoutForm">
+              <div class="checkout-section-title">
+                <i class="fa-solid fa-truck-fast"></i> Shipping Details
+              </div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fname">First Name</label>
+                  <input type="text" id="fname" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label for="lname">Last Name</label>
+                  <input type="text" id="lname" class="form-input" required>
+                </div>
+                <div class="form-field full">
+                  <label for="address">Address</label>
+                  <input type="text" id="address" class="form-input" placeholder="Apartment, suite, unit, street address" required>
+                </div>
+                <div class="form-grid full" style="margin-bottom: 0;">
+                  <div class="form-field">
+                    <label for="city">City</label>
+                    <input type="text" id="city" class="form-input" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="zip">ZIP / Postal Code</label>
+                    <input type="text" id="zip" class="form-input" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkout-section-title" style="margin-top: 40px;">
+                <i class="fa-solid fa-credit-card"></i> Payment Information
+              </div>
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label for="cardnum">Card Number</label>
+                  <div class="search-field">
+                    <i class="fa-solid fa-credit-card" style="left:16px;"></i>
+                    <input type="text" id="cardnum" class="form-input" style="padding-left:44px;" placeholder="0000 0000 0000 0000" pattern="\d{16}" title="Must be 16 digits" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cardexpiry">Expiry Date</label>
+                  <input type="text" id="cardexpiry" class="form-input" placeholder="MM/YY" required>
+                </div>
+                <div class="form-field">
+                  <label for="cardcvv">CVV</label>
+                  <input type="text" id="cardcvv" class="form-input" placeholder="***" pattern="\d{3}" title="Must be 3 digits" required>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 24px; padding: 16px;">
+                Pay Securely & Place Order
+              </button>
+            </form>
+          </div>
+
+          <!-- CHECKOUT SUMMARY -->
+          <div class="checkout-summary">
+            <h3 style="font-size: 1.15rem; font-weight:800; margin-bottom: 20px;">Order Summary</h3>
+            <div class="checkout-summary-list" id="checkoutSummaryList">
+              <!-- Dynamically populated -->
+            </div>
+            
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="checkoutShipping">FREE</span>
+            </div>
+            <div class="summary-row">
+              <span>Estimated Tax (8%)</span>
+              <span id="checkoutTax">$0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="checkoutTotal">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- SHOPPING CART SLIDE DRAWER --- -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="fa-solid fa-bag-shopping"></i> Shopping Cart
+      </div>
+      <button class="drawer-close" id="cartClose" title="Close Cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <!-- Scrollable Items Area -->
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Populated via Javascript -->
+    </div>
+    
+    <!-- Cart Footer Summary & Actions -->
+    <div class="cart-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <strong id="cartShipping">FREE</strong>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      
+      <div class="cart-btn-group">
+        <button class="btn btn-primary" id="checkoutBtn" style="width: 100%;">
+          Proceed to Checkout <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="btn btn-secondary" id="continueShoppingBtn" style="width: 100%;">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- --- PRODUCT QUICK VIEW MODAL --- -->
+  <div class="modal" id="quickViewModal">
+    <button class="modal-close" id="modalClose" title="Close Modal">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="modal-body" id="modalBody">
+      <!-- Filled dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- --- ORDER SUCCESS MODAL --- -->
+  <div class="modal" id="successModal" style="max-width: 500px;">
+    <div class="modal-body">
+      <div class="success-card">
+        <div class="success-icon-wrap">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h2 style="font-size: 1.75rem; font-weight:800; margin-bottom: 12px;">Order Placed!</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem;">Thank you for shopping with AURA. Your payment was processed successfully. A confirmation email with tracking information has been sent to you.</p>
+        
+        <div style="background-color:var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding:16px; margin-bottom: 28px; text-align: left;">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom: 8px;">
+            <span style="color:var(--text-secondary);">Order Number:</span>
+            <span style="font-weight:700;" id="successOrderNo">#AUR-90184</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+            <span style="color:var(--text-secondary);">Estimated Delivery:</span>
+            <span style="font-weight:700; color:var(--color-success);">2-3 Business Days</span>
+          </div>
+        </div>
+        
+        <button class="btn btn-primary" id="successContinueBtn" style="width: 100%;">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">
+          AURA <span class="logo-dot"></span>
+        </div>
+        <p class="footer-desc">Premium wearables and custom-fidelity sound designed for focus, flow, and modern desktop aesthetics.</p>
+        <div class="footer-socials">
+          <a href="#" class="icon-btn" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="icon-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="icon-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="footer-title">Products</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link" data-category="Audio">Premium Audio</a></li>
+          <li><a href="#" class="footer-link" data-category="Wearables">Smart Wearables</a></li>
+          <li><a href="#" class="footer-link" data-category="Workspace">Desk Accessories</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refund</a></li>
+          <li><a href="#">Concierge Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Join Our Newsletter</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Receive updates on limited gear drops, back-in-stock items, and technology updates.</p>
+        <form style="display: flex; gap: 8px;" onsubmit="event.preventDefault(); alert('Subscribed to the AURA newsletter successfully!'); this.reset();">
+          <input type="email" class="form-input" placeholder="Email Address" required style="padding: 10px 14px; font-size: 0.85rem;">
+          <button class="btn btn-primary" type="submit" style="padding: 10px 18px;"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AURA Audio Technology Co. All rights reserved.</p>
+      <div class="footer-cards">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
